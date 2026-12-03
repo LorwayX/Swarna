@@ -1,0 +1,1044 @@
+:root {
+            --bg-ivory: #FAF7F0;
+            --bg-ivory-alt: #F2ECE1;
+            --bg-card: #FFFFFF;
+            --color-sogan: #5C3A21;
+            --color-sogan-dark: #3E2614;
+            --color-sogan-light: #7D5132;
+            --color-gold: #C59B27;
+            --color-gold-light: #E2BE58;
+            --color-moss: #2F4538;
+            --color-moss-dark: #203027;
+            --text-dark: #241C15;
+            --text-muted: #5C5248;
+            --border-subtle: rgba(92, 58, 33, 0.16);
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-ivory);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Ornamen Pola Batik Kawung SVG Background (Data URI Murni CSS) */
+        .bg-kawung {
+            background-color: var(--bg-ivory);
+            background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235C3A21' stroke-width='0.8' stroke-opacity='0.08'%3E%3Ccircle cx='28' cy='14' r='11'/%3E%3Ccircle cx='28' cy='42' r='11'/%3E%3Ccircle cx='14' cy='28' r='11'/%3E%3Ccircle cx='42' cy='28' r='11'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='2.5' fill='%23C59B27' fill-opacity='0.18'/%3E%3C/svg%3E");
+        }
+
+        /* Layout Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Garis Pemisah Emas Klasik */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.25rem auto;
+            max-width: 280px;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+        }
+
+        .gold-diamond {
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-gold);
+            transform: rotate(45deg);
+        }
+
+        /* Typography Helpers */
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            color: var(--color-sogan-dark);
+            line-height: 1.2;
+            margin-top: 0.4rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-top: 0.75rem;
+        }
+
+        /* =========================================
+           1. HEADER / NAVBAR STATIS
+           ========================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(250, 247, 240, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background-color: var(--color-sogan);
+            color: var(--color-gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(92, 58, 33, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .brand-logo:hover .brand-emblem {
+            background-color: var(--color-moss);
+        }
+
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-sogan-dark);
+            line-height: 1.1;
+            display: block;
+        }
+
+        .brand-tagline {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--color-gold);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 0.4rem 0;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-sogan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            background-color: var(--color-moss);
+            color: var(--bg-ivory) !important;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--color-moss-dark);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================
+           2. HERO SECTION
+           ========================================= */
+        .hero-section {
+            padding: 4.5rem 0 5.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1.2fr 0.9fr;
+                gap: 4rem;
+            }
+        }
+
+        .hero-greeting {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background-color: rgba(47, 69, 56, 0.1);
+            border: 1px solid rgba(47, 69, 56, 0.25);
+            color: var(--color-moss);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--color-gold);
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 5vw, 3.85rem);
+            font-weight: 700;
+            color: var(--color-sogan-dark);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--color-sogan);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.95rem 1.75rem;
+            border-radius: var(--radius-md);
+            background-color: var(--color-sogan);
+            color: var(--bg-ivory);
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 24px rgba(92, 58, 33, 0.22);
+            transition: background-color 0.3s ease, transform 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-sogan-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.95rem 1.75rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-card);
+            color: var(--color-sogan-dark);
+            border: 1px solid var(--border-subtle);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-gold);
+            background-color: var(--bg-ivory-alt);
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border-subtle);
+            max-width: 500px;
+        }
+
+        .metric-value {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--color-sogan-dark);
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-frame {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 6px solid var(--bg-card);
+            box-shadow: 0 24px 48px rgba(36, 28, 21, 0.14);
+            aspect-ratio: 4 / 5;
+            background-color: var(--bg-ivory-alt);
+            position: relative;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .hero-frame:hover img {
+            transform: scale(1.04);
+        }
+
+        .hero-caption-card {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.25rem;
+            right: 1.25rem;
+            background-color: rgba(250, 247, 240, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(197, 155, 39, 0.45);
+        }
+
+        .hero-caption-card span {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--color-gold);
+            display: block;
+        }
+
+        .hero-caption-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--color-sogan-dark);
+            margin-top: 0.15rem;
+        }
+
+        .hero-caption-card p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           3. BAGIAN SENTRA KERAJINAN JAWA TENGAH
+           ========================================= */
+        .sentra-section {
+            padding: 5rem 0;
+            background-color: var(--bg-ivory-alt);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sentra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .sentra-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.65rem 1.4rem;
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sentra-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-gold);
+            box-shadow: 0 14px 30px rgba(92, 58, 33, 0.08);
+        }
+
+        .sentra-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: rgba(197, 155, 39, 0.14);
+            color: var(--color-sogan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .sentra-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: var(--color-sogan-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .sentra-specialty {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-moss);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .sentra-card p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           4. KATALOG PRODUK KURASI (6 PRODUK STATIS)
+           ========================================= */
+        .catalog-section {
+            padding: 5.5rem 0;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 6px 20px rgba(36, 28, 21, 0.04);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-gold);
+            box-shadow: 0 20px 40px rgba(92, 58, 33, 0.12);
+        }
+
+        .product-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background-color: var(--bg-ivory-alt);
+        }
+
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-media img {
+            transform: scale(1.06);
+        }
+
+        .region-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            background-color: rgba(250, 247, 240, 0.95);
+            color: var(--color-sogan-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .region-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--color-gold);
+        }
+
+        .product-body {
+            padding: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-category {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--color-gold);
+        }
+
+        .product-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-sogan-dark);
+            margin: 0.3rem 0 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        /* Kotak Makna Filosofi Langsung di Kartu */
+        .philosophy-box {
+            background-color: var(--bg-ivory);
+            border-left: 3px solid var(--color-gold);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .philosophy-box h4 {
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--color-sogan);
+            margin-bottom: 0.25rem;
+        }
+
+        .philosophy-box p {
+            font-size: 0.81rem;
+            color: var(--text-dark);
+            line-height: 1.55;
+        }
+
+        .product-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .price-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .price-value {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-sogan-dark);
+        }
+
+        .btn-order-card {
+            padding: 0.65rem 1.1rem;
+            border-radius: var(--radius-md);
+            background-color: var(--color-moss);
+            color: var(--bg-ivory);
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-order-card:hover {
+            background-color: var(--color-sogan);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================
+           5. KISAH PENGRAJIN (MEET THE ARTISAN)
+           ========================================= */
+        .artisan-section {
+            padding: 5.5rem 0;
+            background-color: var(--color-moss);
+            color: var(--bg-ivory);
+            position: relative;
+        }
+
+        .artisan-section .section-title {
+            color: var(--bg-ivory);
+        }
+
+        .artisan-section .section-subtitle {
+            color: rgba(250, 247, 240, 0.8);
+        }
+
+        .artisan-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 860px) {
+            .artisan-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .artisan-card {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(197, 155, 39, 0.35);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .artisan-card:hover {
+            transform: translateY(-4px);
+            background-color: rgba(255, 255, 255, 0.09);
+        }
+
+        .artisan-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .artisan-avatar {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-gold);
+            flex-shrink: 0;
+        }
+
+        .artisan-role {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--color-gold-light);
+            display: block;
+        }
+
+        .artisan-name {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--bg-ivory);
+            margin: 0.15rem 0;
+        }
+
+        .artisan-location {
+            font-size: 0.82rem;
+            color: rgba(250, 247, 240, 0.75);
+        }
+
+        .artisan-bio {
+            font-size: 0.9rem;
+            color: rgba(250, 247, 240, 0.88);
+            line-height: 1.65;
+        }
+
+        .artisan-quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--color-gold-light);
+            padding-left: 1rem;
+            border-left: 2px solid var(--color-gold);
+        }
+
+        /* =========================================
+           6. KEMASAN BESEK BAMBU & FORM PEMESANAN STATIS
+           ========================================= */
+        .order-section {
+            padding: 5.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .order-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (min-width: 960px) {
+            .order-wrapper {
+                grid-template-columns: 1fr 1.1fr;
+                gap: 3.5rem;
+            }
+        }
+
+        .besek-showcase {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid rgba(197, 155, 39, 0.4);
+            box-shadow: 0 12px 30px rgba(92, 58, 33, 0.06);
+        }
+
+        .besek-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            margin-bottom: 1.5rem;
+            background-color: var(--bg-ivory-alt);
+        }
+
+        .besek-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .besek-showcase h3 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--color-sogan-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .besek-showcase p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .besek-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .besek-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+        }
+
+        .check-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: rgba(47, 69, 56, 0.14);
+            color: var(--color-moss);
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-guide {
+            background-color: var(--bg-ivory-alt);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            color: var(--color-sogan-dark);
+        }
+
+        /* Form Pemesanan Statis HTML Standar */
+        .static-form-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 2.25rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 14px 36px rgba(36, 28, 21, 0.06);
+        }
+
+        .static-form-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            color: var(--color-sogan-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .static-form-card > p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--color-sogan-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(92, 58, 33, 0.25);
+            background-color: var(--bg-ivory);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-sogan);
+            background-color: var(--bg-card);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 540px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .checkbox-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.95rem 1rem;
+            border-radius: var(--radius-md);
+            background-color: rgba(197, 155, 39, 0.1);
+            border: 1px solid rgba(197, 155, 39, 0.4);
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-card input {
+            margin-top: 0.25rem;
+            accent-color: var(--color-moss);
+            width: 16px;
+            height: 16px;
+        }
+
+        .checkbox-card span {
+            font-size: 0.84rem;
+            color: var(--text-dark);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            background-color: var(--color-sogan);
+            color: var(--bg-ivory);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--color-sogan-dark);
+        }
+
+        /* =========================================
+           7. FOOTER AUTENTIK
+           ========================================= */
+        .site-footer {
+            background-color: var(--color-sogan-dark);
+            color: rgba(250, 247, 240, 0.82);
+            padding: 4.5rem 0 2rem;
+            border-top: 3px solid var(--color-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(250, 247, 240, 0.12);
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1.5fr 1fr 1fr;
+            }
+        }
+
+        .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--bg-ivory);
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            color: rgba(250, 247, 240, 0.72);
+            max-width: 380px;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-motto {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--color-gold-light);
+            font-size: 0.95rem;
+        }
+
+        .footer-heading {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--bg-ivory);
+            margin-bottom: 1rem;
+        }
+
+        .footer-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.88rem;
+        }
+
+        .footer-list a:hover {
+            color: var(--color-gold-light);
+        }
+
+        .footer-bottom {
+            padding-top: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: rgba(250, 247, 240, 0.55);
+        }
